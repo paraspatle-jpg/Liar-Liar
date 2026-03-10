@@ -1,0 +1,65 @@
+{
+  "name": "liar-liar",
+  "displayName": "Liar Liar",
+  "description": "Flags functions whose names don't match what they actually do",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Linters"],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:python",
+    "onLanguage:go"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Liar Liar",
+      "properties": {
+        "liarLiar.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API key (or set OPENAI_API_KEY env var)"
+        },
+        "liarLiar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable analysis"
+        },
+        "liarLiar.languages": {
+          "type": "array",
+          "default": ["javascript", "typescript", "javascriptreact", "typescriptreact", "python", "go"],
+          "description": "Languages to analyze"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "liarLiar.analyzeFile",
+        "title": "Liar Liar: Analyze This File"
+      },
+      {
+        "command": "liarLiar.clearDiagnostics",
+        "title": "Liar Liar: Clear Diagnostics"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "npm run compile && vsce package"
+  },
+  "dependencies": {
+    "openai": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.0"
+  }
+}
